@@ -8,6 +8,8 @@
 #pragma once
 #include "Ray.hpp"
 #include "Intersection.hpp"
+#include <cmath>
+#include <algorithm>
 
 class IShape {
 public:

@@ -6,8 +6,6 @@
 */
 
 #include "IShape.hpp"
-#include <cmath>
-#include <algorithm>
 
 class Sphere : public IShape {
 private:

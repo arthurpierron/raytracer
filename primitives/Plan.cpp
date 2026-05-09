@@ -6,7 +6,6 @@
 */
 
 #include "IShape.hpp"
-#include <cmath>
 
 class Plane : public IShape {
 private:
