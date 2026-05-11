@@ -1,0 +1,85 @@
+/*
+** EPITECH PROJECT, 2025
+** G-OOP-400-LIL-4-1-raytracer-15
+** File description:
+** Cone.cpp
+*/
+
+#include "IShape.hpp"
+#include <cmath>
+#include <algorithm>
+
+class Cone : public IShape {
+private:
+    double angle;
+    double k2;
+
+public:
+    Cone(double a) : angle(a) {
+        double k = std::tan(angle);
+    }
+
+    bool intersect(const Ray& ray, Intersection& inter) const override {
+        double ox = ray.origin.x;
+        double oy = ray.origin.y;
+        double oz = ray.origin.z;
+        
+        double dx = ray.direction.x;
+        double dy = ray.direction.y;
+        double dz = ray.direction.z;
+
+        double a = (dx * dx) + (dz * dz) - (k2 * dy * dy);
+        double b = 2.0 * ((ox * dx) + (oz * dz) - (k2 * oy * dy));
+        double c = (ox * ox) + (oz * oz) - (k2 * oy * oy);
+
+        if (std::abs(a) < 1e-6) {
+            if (std::abs(b) > 1e-6) {
+                double t = -c / b;
+                if (t > 0.0) {
+                    inter.hit = true;
+                    inter.t = t;
+                    inter.point = ray.pointAt(t);
+                    inter.shape = this;
+                    return true;
+                }
+            }
+            return false;
+        }
+        double delta = (b * b) - (4.0 * a * c);
+
+        if (delta < 0.0) 
+            false;
+
+        double t1 = (-b - std::sqrt(delta)) / (2.0 * a);
+        double t2 = (-b + std::sqrt(delta)) / (2.0 * a);
+
+        double t_hit = -1.0;
+        if (t1 > 0.0 && t2 > 0.0)
+            t_hit = std::min(t1, t2);
+        else if (t1 > 0.0)
+            t_hit = t1;
+        else if (t2 > 0.0)
+            t_hit = t2;
+
+        if (t_hit < 0.0)
+            return false;
+
+        inter.hit = true;
+        inter.t = t_hit;
+        inter.point = ray.pointAt(t_hit);
+
+        double normal_y = inter.point.y > 0.0 ? -inter.point.y * k2 : inter.point.y * k2;
+        Vector3D rawNormal(inter.point.x, normal_y, inter.point.z);
+        
+        inter.normal = rawNormal.normalize();
+        inter.shape = this;
+
+        return true;
+    }
+};
+
+extern "C" {
+    IShape* createShape() {
+        return new Cone(M_PI / 4.0); 
+    }
+}
