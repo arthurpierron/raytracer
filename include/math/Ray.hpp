@@ -6,7 +6,7 @@
 */
 
 #pragma once
-#include "Vector3D.hpp"
+#include "math/Vector3D.hpp"
 
 class Ray {
 public:
