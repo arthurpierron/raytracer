@@ -8,6 +8,7 @@
 #include "rendering/LightFactory.hpp"
 #include "lights/AmbientLight.hpp"
 #include "lights/DirectionalLight.hpp"
+#include "lights/PointLight.hpp"
 #include <stdexcept>
 
 std::map<std::string, LightFactory::Creator>& LightFactory::registry()
@@ -21,8 +22,7 @@ void LightFactory::registerLight(const std::string& type, Creator creator)
     registry()[type] = creator;
 }
 
-std::shared_ptr<ILight> LightFactory::create(const std::string& type,
-                                              const LightConfig& config)
+std::shared_ptr<ILight> LightFactory::create(const std::string& type, const LightConfig& config)
 {
     auto it = registry().find(type);
     if (it == registry().end())
@@ -32,10 +32,13 @@ std::shared_ptr<ILight> LightFactory::create(const std::string& type,
 
 void LightFactory::registerDefaults()
 {
-    registerLight("ambient", [](const LightConfig& cfg) {
-        return std::make_shared<AmbientLight>(cfg.color, cfg.intensity);
+    registerLight("ambient", [](const LightConfig& config) {
+        return std::make_shared<AmbientLight>(config.color, config.intensity);
     });
-    registerLight("directional", [](const LightConfig& cfg) {
-        return std::make_shared<DirectionalLight>(cfg.direction, cfg.color, cfg.intensity);
+    registerLight("directional", [](const LightConfig& config) {
+        return std::make_shared<DirectionalLight>(config.direction, config.color, config.intensity);
+    });
+    registerLight("point", [](const LightConfig& config) {
+        return std::make_shared<PointLight>(config.position, config.color, config.intensity);
     });
 }

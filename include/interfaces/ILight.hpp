@@ -16,4 +16,5 @@ public:
     virtual double getIntensity() const = 0;
     virtual Vector3D compute(const Vector3D& point,
         const Vector3D& normal, const Vector3D& viewDir) const = 0;
+    virtual bool castsShadow() const = 0;
 };

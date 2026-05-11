@@ -18,6 +18,7 @@ public:
     Color compute(const Vector3D& point,
                   const Vector3D& normal,
                   const Vector3D& viewDir) const override;
+    bool castsShadow() const override;
 
 private:
     Vector3D _direction;

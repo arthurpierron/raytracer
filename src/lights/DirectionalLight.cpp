@@ -33,3 +33,8 @@ Color DirectionalLight::compute(const Vector3D&, const Vector3D& normal, const V
     double diffuse = std::max(0.0, normal.dot(toLight));
     return _color * (_intensity * diffuse);
 }
+
+bool DirectionalLight::castsShadow() const
+{
+    return true;
+}

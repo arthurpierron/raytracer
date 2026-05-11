@@ -30,3 +30,8 @@ Color AmbientLight::compute(const Vector3D&, const Vector3D&, const Vector3D&) c
 {
     return _color * _intensity;
 }
+
+bool AmbientLight::castsShadow() const
+{
+    return false;
+}
