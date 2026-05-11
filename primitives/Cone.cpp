@@ -5,7 +5,7 @@
 ** Cone.cpp
 */
 
-#include "../include/IShape.hpp"
+#include "IShape.hpp"
 #include <cmath>
 #include <algorithm>
 
