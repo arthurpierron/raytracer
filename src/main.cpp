@@ -8,10 +8,10 @@
 #include <fstream>
 #include <cmath>
 #include <vector>
-#include "Vector3D.hpp"
-#include "Ray.hpp"
-#include "IShape.hpp"
-#include "Camera.hpp"
+#include "math/Vector3D.hpp"
+#include "math/Ray.hpp"
+#include "interfaces/IShape.hpp"
+#include "rendering/Camera.hpp"
 
 // --- TEMPORAIRE---
 #include "../primitives/Sphere.cpp"

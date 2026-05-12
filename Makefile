@@ -11,6 +11,13 @@ NAME        = raytracer
 
 SRC         = src/main.cpp		\
 			  src/Camera.cpp	\
+			  src/lights/AmbientLight.cpp	\
+			  src/lights/DirectionalLight.cpp	\
+			  src/lights/PointLight.cpp		\
+			  src/materials/FlatMaterial.cpp	\
+			  src/rendering/Color.cpp	\
+			  src/rendering/computeColor.cpp	\
+			  src/rendering/LightFactory.cpp
 
 OBJ         = $(SRC:.cpp=.o)
 

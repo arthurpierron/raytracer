@@ -6,8 +6,8 @@
 */
 
 #pragma once
-#include "Ray.hpp"
-#include "Vector3D.hpp"
+#include "math/Ray.hpp"
+#include "math/Vector3D.hpp"
 #include <cmath>
 
 class Camera {

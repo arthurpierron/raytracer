@@ -5,7 +5,7 @@
 ** Camera.cpp
 */
 
-#include "Camera.hpp"
+#include "rendering/Camera.hpp"
 
 Camera::Camera(Vector3D origin, double fov, double aspect_ratio) 
     : origin(origin), aspect_ratio(aspect_ratio) 
