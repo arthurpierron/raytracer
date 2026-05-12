@@ -6,6 +6,7 @@
 */
 
 #include <iostream>
+#include <fstream>
 #include <libconfig.h++>
 #include "PluginLoader.hpp"
 #include "SceneParser.hpp"
@@ -27,7 +28,13 @@ int main(int argc, char* argv[])
 
         RayTracer::SceneParser parser;
         RayTracer::Scene scene = parser.parseFile(argv[1]);
-        scene.render(std::cout);
+        std::ofstream outFile("output.ppm");
+        if (!outFile) {
+            std::cerr << "Erreur : Impossible de créer le fichier output.ppm" << std::endl;
+            return 84;
+        }
+        scene.render(outFile);
+        outFile.close();
     } catch (const libconfig::FileIOException& e) {
         std::cerr << "Error: cannot read file '" << argv[1] << "': " << e.what() << std::endl;
         return 84;

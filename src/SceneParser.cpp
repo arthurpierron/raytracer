@@ -27,7 +27,16 @@ void SceneParser::parseCamera(const libconfig::Setting& s, SceneBuilder& builder
         throw std::runtime_error("SceneParser: resolution must be positive");
 
     double aspect = static_cast<double>(width) / height;
-    builder.setCamera(Camera(pos, fov, aspect));
+
+    Vector3D rot(0, 0, 0);
+    if (s.exists("rotation")) {
+        const libconfig::Setting& rotSetting = s["rotation"];
+        rot.x = rotSetting["x"];
+        rot.y = rotSetting["y"];
+        rot.z = rotSetting["z"];
+    }
+
+    builder.setCamera(Camera(pos, rot, fov, aspect));
     builder.setResolution(width, height);
 }
 

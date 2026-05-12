@@ -15,4 +15,4 @@
 Color computeColor(const Ray& ray,
                    const Intersection& hit,
                    const IMaterial& material,
-                   const Scene& scene);
+                   const RayTracer::Scene& scene);

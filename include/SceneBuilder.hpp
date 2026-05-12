@@ -9,7 +9,7 @@
 
 #include <memory>
 #include <vector>
-#include "Scene.hpp"
+#include "scene/Scene.hpp"
 #include "interfaces/IShape.hpp"
 #include "interfaces/ILight.hpp"
 

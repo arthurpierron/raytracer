@@ -9,14 +9,14 @@
 #include "math/Vector3D.hpp"
 
 class Ray {
-public:
-    Vector3D origin;
-    Vector3D direction;
+    public:
+        Vector3D origin;
+        Vector3D direction;
 
-    Ray() = default;
-    Ray(const Vector3D& o, const Vector3D& d) : origin(o), direction(d) {}
+        Ray() = default;
+        Ray(const Vector3D& o, const Vector3D& d) : origin(o), direction(d) {}
 
-    Vector3D pointAt(double t) const {
-        return origin + (direction * t);
-    }
+        Vector3D pointAt(double t) const {
+            return origin + (direction * t);
+        }
 };

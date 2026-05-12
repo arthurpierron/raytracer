@@ -10,7 +10,7 @@
 
 static const double SHADOW_EPSILON = 1e-4;
 
-static bool isInShadow(const Ray& shadowRay, const Scene& scene, double maxDist)
+static bool isInShadow(const Ray& shadowRay, const RayTracer::Scene& scene, double maxDist)
 {
     Intersection tmp;
     for (const auto& shape : scene.shapes) {
@@ -23,7 +23,7 @@ static bool isInShadow(const Ray& shadowRay, const Scene& scene, double maxDist)
 }
 
 Color computeColor(const Ray& ray, const Intersection& hit,
-    const IMaterial& material, const Scene& scene)
+    const IMaterial& material, const RayTracer::Scene& scene)
 {
     Vector3D viewDir = (ray.origin - hit.point).normalize();
     Color totalLight(0, 0, 0);
