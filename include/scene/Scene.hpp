@@ -1,17 +1,31 @@
 /*
 ** EPITECH PROJECT, 2025
-** G-OOP-400-LIL-4-1-raytracer-15
+** G-OOP-400-LIL-4-1-raytracer
 ** File description:
-** Scene.hpp
+** Scene
 */
 
 #pragma once
-#include "interfaces/ILight.hpp"
-#include "interfaces/IShape.hpp"
+
 #include <vector>
 #include <memory>
+#include <ostream>
+#include "interfaces/IShape.hpp"
+#include "interfaces/ILight.hpp"
+#include "rendering/Camera.hpp"
+
+namespace RayTracer {
 
 struct Scene {
-    std::vector<std::shared_ptr<ILight>> lights;
-    std::vector<std::shared_ptr<IShape>> shapes;
+    Camera camera;
+    int    width  = 800;
+    int    height = 600;
+    std::vector<std::shared_ptr<IShape>>  shapes;
+    std::vector<std::shared_ptr<ILight>>  lights;
+    double ambientIntensity = 0.0;
+    double diffuseIntensity = 0.0;
+
+    void render(std::ostream& out) const;
 };
+
+} // namespace RayTracer

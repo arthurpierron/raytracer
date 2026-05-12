@@ -9,7 +9,7 @@
 
 #include <string>
 #include <libconfig.h++>
-#include "Scene.hpp"
+#include "scene/Scene.hpp"
 #include "SceneBuilder.hpp"
 
 namespace RayTracer {

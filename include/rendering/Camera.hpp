@@ -12,11 +12,13 @@
 
 class Camera {
     public:
-        Camera(Vector3D origin, double fov, double aspect_ratio);
+        Camera() : origin(Vector3D(0,0,0)), rotation(Vector3D(0,0,0)), aspect_ratio(1.0), fov_scale(1.0) {}
+        Camera(Vector3D origin, Vector3D rotation, double fov, double aspect_ratio);
         Ray getRay(double u, double v) const;
 
     private:
         Vector3D origin;
+        Vector3D rotation;
         double aspect_ratio;
         double fov_scale;
 };
