@@ -41,8 +41,8 @@ public:
     }
 };
 
-extern "C" {
-    IShape* createShape() {
-        return new Plane(Vector3D(0.0, -2.0, 0.0), Vector3D(0.0, 1.0, 0.0)); 
-    }
-}
+// extern "C" {
+//     IShape* createShape() {
+//         return new Plane(Vector3D(0.0, -2.0, 0.0), Vector3D(0.0, 1.0, 0.0)); 
+//     }
+// }

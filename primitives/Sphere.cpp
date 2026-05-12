@@ -52,8 +52,8 @@ public:
     }
 };
 
-extern "C" {
-    IShape* createShape() {
-        return new Sphere({0.0, 0.0, -5.0}, 1.0); 
-    }
-}
+// extern "C" {
+//     IShape* createShape() {
+//         return new Sphere({0.0, 0.0, -5.0}, 1.0); 
+//     }
+// }

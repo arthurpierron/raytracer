@@ -10,7 +10,8 @@
 #include "scene/Intersection.hpp"
 
 class IShape {
-public:
-    virtual ~IShape() = default;
-    virtual bool intersect(const Ray& ray, Intersection& inter) const = 0;
+    public:
+        virtual ~IShape() = default;
+
+        virtual bool intersect(const Ray& ray, Intersection& inter) const = 0;
 };
