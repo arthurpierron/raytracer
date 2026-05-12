@@ -6,18 +6,16 @@
 */
 
 #pragma once
-#include "Vector3D.hpp"
+#include "math/Vector3D.hpp"
 
-class IShape; 
+class IShape;
 
 struct Intersection {
     bool hit;
     double t;
     Vector3D point;
     Vector3D normal;
-    
-
-    const IShape* shape = nullptr; 
+    const IShape* shape = nullptr;
 
     Intersection() : hit(false), t(0.0) {}
 };

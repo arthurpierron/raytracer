@@ -5,7 +5,7 @@
 ** Translation.cpp
 */
 
-#include "IShape.hpp"
+#include "interfaces/IShape.hpp"
 
 class Translation : public IShape {
 private:

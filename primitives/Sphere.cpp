@@ -5,7 +5,7 @@
 ** Sphere.cpp
 */
 
-#include "IShape.hpp"
+#include "interfaces/IShape.hpp"
 
 class Sphere : public IShape {
 private:

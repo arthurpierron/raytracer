@@ -5,7 +5,7 @@
 ** Plan.cpp
 */
 
-#include "IShape.hpp"
+#include "interfaces/IShape.hpp"
 
 class Plane : public IShape {
 private:

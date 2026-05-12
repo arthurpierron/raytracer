@@ -5,7 +5,7 @@
 ** Rotation.cpp
 */
 
-#include "IShape.hpp"
+#include "interfaces/IShape.hpp"
 #include <cmath>
 
 class Rotation : public IShape {

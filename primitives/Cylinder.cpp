@@ -5,7 +5,7 @@
 ** Cylinder.cpp
 */
 
-#include "IShape.hpp"
+#include "interfaces/IShape.hpp"
 
 class Cylinder : public IShape {
 private:
