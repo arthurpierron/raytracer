@@ -6,6 +6,8 @@
 */
 
 #include "interfaces/IShape.hpp"
+#include "PluginConfig.hpp"
+#include <string>
 
 class Plane : public IShape {
 private:
@@ -41,8 +43,28 @@ public:
     }
 };
 
-// extern "C" {
-//     IShape* createShape() {
-//         return new Plane(Vector3D(0.0, -2.0, 0.0), Vector3D(0.0, 1.0, 0.0)); 
-//     }
-// }
+extern "C" {
+    IShape* createShape() {
+        return new Plane(Vector3D(0.0, -2.0, 0.0), Vector3D(0.0, 1.0, 0.0));
+    }
+
+    const char* getShapeType() {
+        return "plane";
+    }
+
+    IShape* createShapeWithConfig(const PluginConfig* p) {
+        std::string axis(p->axis);
+        Vector3D point, normal;
+        if (axis == "X") {
+            point  = Vector3D(p->r, 0, 0);
+            normal = Vector3D(1, 0, 0);
+        } else if (axis == "Y") {
+            point  = Vector3D(0, p->r, 0);
+            normal = Vector3D(0, 1, 0);
+        } else {
+            point  = Vector3D(0, 0, p->r);
+            normal = Vector3D(0, 0, 1);
+        }
+        return new Plane(point, normal);
+    }
+}

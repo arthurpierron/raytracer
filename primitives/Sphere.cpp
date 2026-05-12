@@ -6,6 +6,7 @@
 */
 
 #include "interfaces/IShape.hpp"
+#include "PluginConfig.hpp"
 
 class Sphere : public IShape {
 private:
@@ -52,8 +53,16 @@ public:
     }
 };
 
-// extern "C" {
-//     IShape* createShape() {
-//         return new Sphere({0.0, 0.0, -5.0}, 1.0); 
-//     }
-// }
+extern "C" {
+    IShape* createShape() {
+        return new Sphere({0.0, 0.0, -5.0}, 1.0);
+    }
+
+    const char* getShapeType() {
+        return "sphere";
+    }
+
+    IShape* createShapeWithConfig(const PluginConfig* p) {
+        return new Sphere(Vector3D(p->x, p->y, p->z), p->r);
+    }
+}

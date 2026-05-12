@@ -15,6 +15,7 @@ struct Intersection {
     double t;
     Vector3D point;
     Vector3D normal;
+    Vector3D color = {255, 255, 255};  // set by ColoredShape decorator
     const IShape* shape = nullptr;
 
     Intersection() : hit(false), t(0.0) {}
