@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2025
 ** G-OOP-400-LIL-4-1-raytracer
 ** File description:
-** Decorator pattern : wraps any IShape and injects color into Intersection
+** ColoredShape
 */
 
 #pragma once

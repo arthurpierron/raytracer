@@ -6,6 +6,7 @@
 */
 
 #include "interfaces/IShape.hpp"
+#include "PluginConfig.hpp"
 
 class Cylinder : public IShape {
 private:
@@ -62,6 +63,14 @@ public:
 
 extern "C" {
     IShape* createShape() {
-        return new Cylinder(1.0); 
+        return new Cylinder(1.0);
+    }
+
+    const char* getShapeType() {
+        return "cylinder";
+    }
+
+    IShape* createShapeWithConfig(const PluginConfig* p) {
+        return new Cylinder(p->r);
     }
 }

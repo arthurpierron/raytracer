@@ -12,24 +12,24 @@
 
 namespace RayTracer {
 
-// ── camera ───────────────────────────────────────────────────────────────────
-
-Camera SceneParser::parseCamera(const libconfig::Setting& s)
+void SceneParser::parseCamera(const libconfig::Setting& s, SceneBuilder& builder)
 {
-    Camera cam;
-
     const libconfig::Setting& res = s["resolution"];
-    cam.width  = static_cast<int>(res["width"]);
-    cam.height = static_cast<int>(res["height"]);
+    int width  = static_cast<int>(res["width"]);
+    int height = static_cast<int>(res["height"]);
 
-    cam.position    = readVec3(s["position"]);
-    cam.rotation    = readVec3(s["rotation"]);
-    cam.fieldOfView = readDouble(s["fieldOfView"]);
+    double fov = readDouble(s["fieldOfView"]);
+    Vector3D pos = readVec3(s["position"]);
 
-    return cam;
+    if (fov <= 0.0 || fov >= 180.0)
+        throw std::runtime_error("SceneParser: fieldOfView must be in (0, 180)");
+    if (width <= 0 || height <= 0)
+        throw std::runtime_error("SceneParser: resolution must be positive");
+
+    double aspect = static_cast<double>(width) / height;
+    builder.setCamera(Camera(pos, fov, aspect));
+    builder.setResolution(width, height);
 }
-
-// ── primitives ───────────────────────────────────────────────────────────────
 
 void SceneParser::parsePrimitives(const libconfig::Setting& s, SceneBuilder& builder)
 {
@@ -44,8 +44,6 @@ void SceneParser::parsePrimitives(const libconfig::Setting& s, SceneBuilder& bui
             builder.addShape(ShapeFactory::create(keys[t], list[i]));
     }
 }
-
-// ── lights ───────────────────────────────────────────────────────────────────
 
 void SceneParser::parseLights(const libconfig::Setting& s, SceneBuilder& builder)
 {
@@ -66,8 +64,6 @@ void SceneParser::parseLights(const libconfig::Setting& s, SceneBuilder& builder
     }
 }
 
-// ── entry point ───────────────────────────────────────────────────────────────
-
 Scene SceneParser::parseFile(const std::string& filepath)
 {
     libconfig::Config cfg;
@@ -75,7 +71,7 @@ Scene SceneParser::parseFile(const std::string& filepath)
 
     SceneBuilder builder;
 
-    builder.setCamera(parseCamera(cfg.lookup("camera")));
+    parseCamera(cfg.lookup("camera"), builder);
 
     if (cfg.exists("primitives"))
         parsePrimitives(cfg.lookup("primitives"), builder);

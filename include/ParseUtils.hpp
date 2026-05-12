@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2025
 ** G-OOP-400-LIL-4-1-raytracer
 ** File description:
-** Shared libconfig++ helpers (inline — included by factories and parser)
+** ParseUtils
 */
 
 #pragma once

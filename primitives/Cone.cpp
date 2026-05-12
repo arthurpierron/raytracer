@@ -6,6 +6,7 @@
 */
 
 #include "interfaces/IShape.hpp"
+#include "PluginConfig.hpp"
 #include <cmath>
 #include <algorithm>
 
@@ -17,6 +18,7 @@ private:
 public:
     Cone(double a) : angle(a) {
         double k = std::tan(angle);
+        k2 = k * k;
     }
 
     bool intersect(const Ray& ray, Intersection& inter) const override {
@@ -47,8 +49,8 @@ public:
         }
         double delta = (b * b) - (4.0 * a * c);
 
-        if (delta < 0.0) 
-            false;
+        if (delta < 0.0)
+            return false;
 
         double t1 = (-b - std::sqrt(delta)) / (2.0 * a);
         double t2 = (-b + std::sqrt(delta)) / (2.0 * a);
@@ -80,6 +82,14 @@ public:
 
 extern "C" {
     IShape* createShape() {
-        return new Cone(M_PI / 4.0); 
+        return new Cone(M_PI / 4.0);
+    }
+
+    const char* getShapeType() {
+        return "cone";
+    }
+
+    IShape* createShapeWithConfig(const PluginConfig* p) {
+        return new Cone(p->r);
     }
 }

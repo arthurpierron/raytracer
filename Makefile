@@ -15,8 +15,6 @@ SRC_DIR			=	src
 OBJ_DIR			=	obj
 PLUGIN_DIR		=	plugins
 PRIM_DIR		=	primitives
-PLUGIN_SRC_DIR	=	plugins_src
-
 ## ── Main binary ──────────────────────────────────────────────────────────────
 
 SRCS	=	$(shell find $(SRC_DIR) -name '*.cpp' 2>/dev/null)
@@ -28,8 +26,6 @@ DECO_SRCS	=	$(PRIM_DIR)/rotation.cpp \
 DECO_OBJS	=	$(patsubst $(PRIM_DIR)/%.cpp, $(OBJ_DIR)/decorators/%.o, $(DECO_SRCS))
 
 ## ── Plugins (.so) ────────────────────────────────────────────────────────────
-## Sphere and Plane: built from plugins_src/ — expose full plugin API
-## Cylinder and Cone: built from primitives/ — legacy plugins (no typed API)
 
 PLUGINS	=	$(PLUGIN_DIR)/Sphere.so \
 			$(PLUGIN_DIR)/Plane.so \
@@ -60,14 +56,12 @@ $(OBJ_DIR)/decorators/%.o: $(PRIM_DIR)/%.cpp
 
 plugins: $(PLUGINS)
 
-## Full-API plugins (plugins_src/ + their shape implementation from src/shapes/)
-$(PLUGIN_DIR)/Sphere.so: $(PLUGIN_SRC_DIR)/sphere.cpp $(SRC_DIR)/shapes/Sphere.cpp
-	$(CXX) $(CXXFLAGS) -fPIC -shared $^ -o $@
+$(PLUGIN_DIR)/Sphere.so: $(PRIM_DIR)/Sphere.cpp
+	$(CXX) $(CXXFLAGS) -fPIC -shared $< -o $@
 
-$(PLUGIN_DIR)/Plane.so: $(PLUGIN_SRC_DIR)/plane.cpp $(SRC_DIR)/shapes/Plane.cpp
-	$(CXX) $(CXXFLAGS) -fPIC -shared $^ -o $@
+$(PLUGIN_DIR)/Plane.so: $(PRIM_DIR)/Plan.cpp
+	$(CXX) $(CXXFLAGS) -fPIC -shared $< -o $@
 
-## Legacy plugins (primitives/ — no getShapeType/createShapeWithConfig, just loaded)
 $(PLUGIN_DIR)/Cylinder.so: $(PRIM_DIR)/Cylinder.cpp
 	$(CXX) $(CXXFLAGS) -fPIC -shared $< -o $@
 

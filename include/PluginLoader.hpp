@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2025
 ** G-OOP-400-LIL-4-1-raytracer
 ** File description:
-** PluginLoader — scans a directory and registers shape plugins into ShapeFactory
+** PluginLoader
 */
 
 #pragma once
@@ -14,8 +14,6 @@ namespace RayTracer {
 
 class PluginLoader {
 public:
-    // Opens every .so in dir, calls getShapeType + createShapeWithConfig,
-    // and registers them with ShapeFactory. Skips .so files missing those symbols.
     static void loadAll(const std::string& dir);
 
 private:

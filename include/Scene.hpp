@@ -12,12 +12,14 @@
 #include <ostream>
 #include "interfaces/IShape.hpp"
 #include "interfaces/ILight.hpp"
-#include "Camera.hpp"
+#include "Camera.hpp" // fourni par la branche de Skiitololo
 
 namespace RayTracer {
 
 struct Scene {
     Camera camera;
+    int    width  = 800;
+    int    height = 600;
     std::vector<std::shared_ptr<IShape>>  shapes;
     std::vector<std::shared_ptr<ILight>>  lights;
     double ambientIntensity = 0.0;

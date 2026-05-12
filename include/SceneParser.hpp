@@ -19,7 +19,7 @@ public:
     Scene parseFile(const std::string& filepath);
 
 private:
-    Camera parseCamera(const libconfig::Setting& s);
+    void   parseCamera(const libconfig::Setting& s, SceneBuilder& builder);
     void   parsePrimitives(const libconfig::Setting& s, SceneBuilder& builder);
     void   parseLights(const libconfig::Setting& s, SceneBuilder& builder);
 };

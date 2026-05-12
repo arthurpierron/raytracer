@@ -35,7 +35,6 @@ void PluginLoader::load(const std::string& path)
         dlsym(handle, "createShapeWithConfig"));
 
     if (!getType || !createFn) {
-        // Legacy plugin without the new interface — silently skip
         dlclose(handle);
         return;
     }
@@ -50,7 +49,7 @@ void PluginLoader::loadAll(const std::string& dir)
 {
     DIR* d = opendir(dir.c_str());
     if (!d)
-        return;  // no plugins directory — not an error
+        return;
 
     struct dirent* entry;
     while ((entry = readdir(d)) != nullptr) {

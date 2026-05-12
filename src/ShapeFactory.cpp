@@ -1,21 +1,17 @@
 /*
 ** EPITECH PROJECT, 2025
-** G-OOP-400-LIL-4-1-raytracer
+** G-OOP-400-LIL-4-1-raytracer-15
 ** File description:
-** ShapeFactory — Factory pattern
+** ShapeFactory
 */
 
 #include "ShapeFactory.hpp"
 #include "ParseUtils.hpp"
 #include "ColoredShape.hpp"
-#include "shapes/Sphere.hpp"
-#include "shapes/Plane.hpp"
 #include <cstring>
 #include <stdexcept>
 
 namespace RayTracer {
-
-// ── plugin registry ───────────────────────────────────────────────────────────
 
 std::unordered_map<std::string, CreateShapeWithConfigFn>& ShapeFactory::registry()
 {
@@ -27,8 +23,6 @@ void ShapeFactory::registerPlugin(const std::string& type, CreateShapeWithConfig
 {
     registry()[type] = fn;
 }
-
-// ── libconfig → PluginConfig ──────────────────────────────────────────────────
 
 PluginConfig ShapeFactory::toPluginConfig(const libconfig::Setting& cfg)
 {
@@ -51,40 +45,17 @@ PluginConfig ShapeFactory::toPluginConfig(const libconfig::Setting& cfg)
     return pc;
 }
 
-// ── create ────────────────────────────────────────────────────────────────────
-
 std::unique_ptr<IShape> ShapeFactory::create(const std::string& type,
                                               const libconfig::Setting& cfg)
 {
-    // Plugin registry takes priority over built-in implementations
     auto it = registry().find(type);
-    if (it != registry().end()) {
-        PluginConfig pc = toPluginConfig(cfg);
-        return std::unique_ptr<IShape>(it->second(&pc));
-    }
+    if (it == registry().end())
+        throw std::runtime_error("ShapeFactory: no plugin loaded for type '" + type + "'");
 
-    // Built-in fallback
-    Vector3D color = readColor(cfg["color"]);
-
-    if (type == "sphere") {
-        Vector3D center(readDouble(cfg["x"]), readDouble(cfg["y"]), readDouble(cfg["z"]));
-        double   radius = readDouble(cfg["r"]);
-        return std::make_unique<ColoredShape>(std::make_unique<Sphere>(center, radius), color);
-    }
-
-    if (type == "plane") {
-        std::string axis     = cfg["axis"].c_str();
-        double      position = readDouble(cfg["position"]);
-        return std::make_unique<ColoredShape>(std::make_unique<Plane>(axis, position), color);
-    }
-
-    if (type == "cylinder")
-        throw std::runtime_error("Cylinder not yet implemented — waiting for P2 header");
-
-    if (type == "cone")
-        throw std::runtime_error("Cone not yet implemented — waiting for P2 header");
-
-    throw std::runtime_error("ShapeFactory: unknown shape type '" + type + "'");
+    PluginConfig pc = toPluginConfig(cfg);
+    Vector3D color(pc.color[0], pc.color[1], pc.color[2]);
+    return std::make_unique<ColoredShape>(
+        std::unique_ptr<IShape>(it->second(&pc)), color);
 }
 
 } // namespace RayTracer

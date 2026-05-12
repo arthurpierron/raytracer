@@ -17,6 +17,13 @@ SceneBuilder& SceneBuilder::setCamera(Camera cam)
     return *this;
 }
 
+SceneBuilder& SceneBuilder::setResolution(int width, int height)
+{
+    _width  = width;
+    _height = height;
+    return *this;
+}
+
 SceneBuilder& SceneBuilder::addShape(std::unique_ptr<IShape> shape)
 {
     _shapes.push_back(std::move(shape));
@@ -45,19 +52,18 @@ Scene SceneBuilder::build()
 {
     if (!_cameraSet)
         throw std::runtime_error("SceneBuilder: camera was never set");
-    if (_camera.width <= 0 || _camera.height <= 0)
+    if (_width <= 0 || _height <= 0)
         throw std::runtime_error("SceneBuilder: resolution must be positive ("
-            + std::to_string(_camera.width) + "x" + std::to_string(_camera.height) + ")");
-    if (_camera.fieldOfView <= 0.0 || _camera.fieldOfView >= 180.0)
-        throw std::runtime_error("SceneBuilder: fieldOfView must be in (0, 180), got "
-            + std::to_string(_camera.fieldOfView));
+            + std::to_string(_width) + "x" + std::to_string(_height) + ")");
 
     Scene scene;
-    scene.camera            = _camera;
-    scene.shapes            = std::move(_shapes);
-    scene.lights            = std::move(_lights);
-    scene.ambientIntensity  = _ambient;
-    scene.diffuseIntensity  = _diffuse;
+    scene.camera           = _camera;
+    scene.width            = _width;
+    scene.height           = _height;
+    scene.shapes           = std::move(_shapes);
+    scene.lights           = std::move(_lights);
+    scene.ambientIntensity = _ambient;
+    scene.diffuseIntensity = _diffuse;
     return scene;
 }
 
