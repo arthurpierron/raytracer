@@ -14,9 +14,11 @@ class Cone : public IShape {
 private:
     double angle;
     double k2;
+    double min_y;
+    double max_y;
 
 public:
-    Cone(double a) : angle(a) {
+    Cone(double a, double height = 2.0) : angle(a), min_y(0.0), max_y(height) {
         double k = std::tan(angle);
         k2 = k * k;
     }
@@ -37,11 +39,15 @@ public:
         if (std::abs(a) < 1e-6) {
             if (std::abs(b) > 1e-6) {
                 double t = -c / b;
+                double y = oy + t * dy;
                 if (t > 0.0) {
                     inter.hit = true;
                     inter.t = t;
                     inter.point = ray.pointAt(t);
                     inter.shape = this;
+                    double normal_y = inter.point.y > 0.0 ? -inter.point.y * k2 : inter.point.y * k2;
+                    Vector3D rawNormal(inter.point.x, normal_y, inter.point.z);
+                    inter.normal = rawNormal.normalize();
                     return true;
                 }
             }
@@ -55,12 +61,18 @@ public:
         double t1 = (-b - std::sqrt(delta)) / (2.0 * a);
         double t2 = (-b + std::sqrt(delta)) / (2.0 * a);
 
+        double y1 = oy + t1 * dy;
+        double y2 = oy + t2 * dy;
+
+        bool valid1 = (t1 > 0.0) && (y1 >= min_y && y1 <= max_y);
+        bool valid2 = (t2 > 0.0) && (y2 >= min_y && y2 <= max_y);
+
         double t_hit = -1.0;
-        if (t1 > 0.0 && t2 > 0.0)
+        if (valid1 && valid2)
             t_hit = std::min(t1, t2);
-        else if (t1 > 0.0)
+        else if (valid1)
             t_hit = t1;
-        else if (t2 > 0.0)
+        else if (valid2)
             t_hit = t2;
 
         if (t_hit < 0.0)

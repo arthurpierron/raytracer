@@ -11,9 +11,14 @@
 class Cylinder : public IShape {
 private:
     double radius;
+    double min_y;
+    double max_y;
 
 public:
-    Cylinder(double r) : radius(r) {}
+    Cylinder(double r, double height = 2.0) : radius(r) {
+        min_y = -height / 2.0;
+        max_y = height / 2.0;
+    }
 
     bool intersect(const Ray& ray, Intersection& inter) const override {
         double ox = ray.origin.x;
@@ -36,12 +41,18 @@ public:
         double t1 = (-b - std::sqrt(delta)) / (2.0 * a);
         double t2 = (-b + std::sqrt(delta)) / (2.0 * a);
 
-        double t_hit = -1.0;
-        if (t1 > 0.0 && t2 > 0.0) {
+        double y1 = ray.origin.y + t1 * ray.direction.y;
+        double y2 = ray.origin.y + t2 * ray.direction.y;
+
+        bool valid1 = (t1 > 0.0) && (y1 >= min_y && y1 <= max_y);
+        bool valid2 = (t2 > 0.0) && (y2 >= min_y && y2 <= max_y);
+
+double t_hit = -1.0;
+        if (valid1 && valid2) {
             t_hit = std::min(t1, t2);
-        } else if (t1 > 0.0) {
+        } else if (valid1) {
             t_hit = t1;
-        } else if (t2 > 0.0) {
+        } else if (valid2) {
             t_hit = t2;
         }
 
