@@ -12,21 +12,22 @@
 
 class Cone : public IShape {
 private:
+    Vector3D center;
     double angle;
     double k2;
     double min_y;
     double max_y;
 
 public:
-    Cone(double a, double height = 2.0) : angle(a), min_y(0.0), max_y(height) {
+    Cone(Vector3D c, double a, double height = 2.0) : center(c), angle(a), min_y(0.0), max_y(height) {
         double k = std::tan(angle);
         k2 = k * k;
     }
 
     bool intersect(const Ray& ray, Intersection& inter) const override {
-        double ox = ray.origin.x;
-        double oy = ray.origin.y;
-        double oz = ray.origin.z;
+        double ox = ray.origin.x - center.x;
+        double oy = ray.origin.y - center.y;
+        double oz = ray.origin.z - center.z;
         
         double dx = ray.direction.x;
         double dy = ray.direction.y;
@@ -40,19 +41,22 @@ public:
             if (std::abs(b) > 1e-6) {
                 double t = -c / b;
                 double y = oy + t * dy;
-                if (t > 0.0) {
+                if (t > 0.0 && y >= min_y && y <= max_y) {
                     inter.hit = true;
                     inter.t = t;
                     inter.point = ray.pointAt(t);
                     inter.shape = this;
-                    double normal_y = inter.point.y > 0.0 ? -inter.point.y * k2 : inter.point.y * k2;
-                    Vector3D rawNormal(inter.point.x, normal_y, inter.point.z);
+                    
+                    double rel_y = inter.point.y - center.y;
+                    double normal_y = rel_y > 0.0 ? -rel_y * k2 : rel_y * k2;
+                    Vector3D rawNormal(inter.point.x - center.x, normal_y, inter.point.z - center.z);
                     inter.normal = rawNormal.normalize();
                     return true;
                 }
             }
             return false;
         }
+        
         double delta = (b * b) - (4.0 * a * c);
 
         if (delta < 0.0)
@@ -82,8 +86,9 @@ public:
         inter.t = t_hit;
         inter.point = ray.pointAt(t_hit);
 
-        double normal_y = inter.point.y > 0.0 ? -inter.point.y * k2 : inter.point.y * k2;
-        Vector3D rawNormal(inter.point.x, normal_y, inter.point.z);
+        double rel_y = inter.point.y - center.y;
+        double normal_y = rel_y > 0.0 ? -rel_y * k2 : rel_y * k2;
+        Vector3D rawNormal(inter.point.x - center.x, normal_y, inter.point.z - center.z);
         
         inter.normal = rawNormal.normalize();
         inter.shape = this;
@@ -94,7 +99,7 @@ public:
 
 extern "C" {
     IShape* createShape() {
-        return new Cone(M_PI / 4.0);
+        return new Cone(Vector3D(0,0,0), M_PI / 4.0, 2.0);
     }
 
     const char* getShapeType() {
@@ -102,6 +107,6 @@ extern "C" {
     }
 
     IShape* createShapeWithConfig(const PluginConfig* p) {
-        return new Cone(p->r);
+        return new Cone(Vector3D(p->x, p->y, p->z), p->r, 2.0);
     }
 }

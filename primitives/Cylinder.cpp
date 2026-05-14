@@ -7,23 +7,29 @@
 
 #include "interfaces/IShape.hpp"
 #include "PluginConfig.hpp"
+#include <cmath>
+#include <algorithm>
 
 class Cylinder : public IShape {
 private:
+    Vector3D center;
     double radius;
     double min_y;
     double max_y;
 
 public:
-    Cylinder(double r, double height = 2.0) : radius(r) {
+    Cylinder(Vector3D c, double r, double height = 2.0) : center(c), radius(r) {
         min_y = -height / 2.0;
         max_y = height / 2.0;
     }
 
     bool intersect(const Ray& ray, Intersection& inter) const override {
-        double ox = ray.origin.x;
-        double oz = ray.origin.z;
+        double ox = ray.origin.x - center.x;
+        double oy = ray.origin.y - center.y;
+        double oz = ray.origin.z - center.z;
+        
         double dx = ray.direction.x;
+        double dy = ray.direction.y;
         double dz = ray.direction.z;
 
         double a = (dx * dx) + (dz * dz);
@@ -40,14 +46,13 @@ public:
 
         double t1 = (-b - std::sqrt(delta)) / (2.0 * a);
         double t2 = (-b + std::sqrt(delta)) / (2.0 * a);
-
-        double y1 = ray.origin.y + t1 * ray.direction.y;
-        double y2 = ray.origin.y + t2 * ray.direction.y;
+        double y1 = oy + t1 * dy;
+        double y2 = oy + t2 * dy;
 
         bool valid1 = (t1 > 0.0) && (y1 >= min_y && y1 <= max_y);
         bool valid2 = (t2 > 0.0) && (y2 >= min_y && y2 <= max_y);
 
-double t_hit = -1.0;
+        double t_hit = -1.0;
         if (valid1 && valid2) {
             t_hit = std::min(t1, t2);
         } else if (valid1) {
@@ -63,7 +68,7 @@ double t_hit = -1.0;
         inter.t = t_hit;
         inter.point = ray.pointAt(t_hit);
 
-        Vector3D rawNormal(inter.point.x, 0.0, inter.point.z);
+        Vector3D rawNormal(inter.point.x - center.x, 0.0, inter.point.z - center.z);
         inter.normal = rawNormal.normalize();
         
         inter.shape = this;
@@ -74,7 +79,7 @@ double t_hit = -1.0;
 
 extern "C" {
     IShape* createShape() {
-        return new Cylinder(1.0);
+        return new Cylinder(Vector3D(0,0,0), 1.0, 2.0);
     }
 
     const char* getShapeType() {
@@ -82,6 +87,6 @@ extern "C" {
     }
 
     IShape* createShapeWithConfig(const PluginConfig* p) {
-        return new Cylinder(p->r);
+        return new Cylinder(Vector3D(p->x, p->y, p->z), p->r, 2.0); 
     }
 }
