@@ -10,10 +10,17 @@
 #include "interfaces/IShape.hpp"
 
 struct PluginConfig {
-    double x, y, z;   // center / position
-    double r;          // radius (sphere/cylinder) ou position scalaire (plane)
-    char   axis[4];    // "X"/"Y"/"Z" pour les plans
-    double color[3];   // RGB 0-255
+    double x, y, z;        // center / position
+    double r;               // radius ou position scalaire (plane)
+    double h = 0.0;      // height (cylinder, cone)
+    char axis[4] = {};    // "X"/"Y"/"Z" pour les plans
+    double color[3] = {};   // RGB 0-255
+    double v0[3] = {};      // triangle vertex 0
+    double v1[3] = {};      // triangle vertex 1
+    double v2[3] = {};      // triangle vertex 2
+    double sx = 1.0;        // scale X
+    double sy = 1.0;        // scale Y
+    double sz = 1.0;        // scale Z
 };
 
 using GetShapeTypeFn           = const char* (*)();

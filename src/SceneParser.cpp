@@ -42,8 +42,8 @@ void SceneParser::parseCamera(const libconfig::Setting& s, SceneBuilder& builder
 
 void SceneParser::parsePrimitives(const libconfig::Setting& s, SceneBuilder& builder)
 {
-    static const char* sections[] = { "spheres", "planes", "cylinders", "cones", nullptr };
-    static const char* keys[]     = { "sphere",  "plane",  "cylinder",  "cone",  nullptr };
+    static const char* sections[] = { "spheres", "planes", "cylinders", "cones", "triangles", nullptr };
+    static const char* keys[]     = { "sphere",  "plane",  "cylinder",  "cone",  "triangle",  nullptr };
 
     for (int t = 0; sections[t] != nullptr; ++t) {
         if (!s.exists(sections[t]))
@@ -91,4 +91,4 @@ Scene SceneParser::parseFile(const std::string& filepath)
     return builder.build();
 }
 
-} // namespace RayTracer
+}

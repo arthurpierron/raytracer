@@ -87,6 +87,6 @@ extern "C" {
     }
 
     IShape* createShapeWithConfig(const PluginConfig* p) {
-        return new Cylinder(Vector3D(p->x, p->y, p->z), p->r, 2.0); 
+        return new Cylinder(Vector3D(p->x, p->y, p->z), p->r * p->sx, (p->h > 0.0 ? p->h : 2.0) * p->sy);
     }
 }

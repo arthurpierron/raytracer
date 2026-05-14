@@ -63,6 +63,6 @@ extern "C" {
     }
 
     IShape* createShapeWithConfig(const PluginConfig* p) {
-        return new Sphere(Vector3D(p->x, p->y, p->z), p->r);
+        return new Sphere(Vector3D(p->x, p->y, p->z), p->r * p->sx);
     }
 }

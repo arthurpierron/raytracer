@@ -22,7 +22,8 @@ OBJS	=	$(patsubst $(SRC_DIR)/%.cpp, $(OBJ_DIR)/%.o, $(SRCS))
 
 ## Decorator sources compiled into the binary (not plugins — no createShape symbol)
 DECO_SRCS	=	$(PRIM_DIR)/rotation.cpp \
-				$(PRIM_DIR)/Translation.cpp
+				$(PRIM_DIR)/Translation.cpp \
+				$(PRIM_DIR)/Scale.cpp
 DECO_OBJS	=	$(patsubst $(PRIM_DIR)/%.cpp, $(OBJ_DIR)/decorators/%.o, $(DECO_SRCS))
 
 ## ── Plugins (.so) ────────────────────────────────────────────────────────────
@@ -30,7 +31,8 @@ DECO_OBJS	=	$(patsubst $(PRIM_DIR)/%.cpp, $(OBJ_DIR)/decorators/%.o, $(DECO_SRCS
 PLUGINS	=	$(PLUGIN_DIR)/Sphere.so \
 			$(PLUGIN_DIR)/Plane.so \
 			$(PLUGIN_DIR)/Cylinder.so \
-			$(PLUGIN_DIR)/Cone.so
+			$(PLUGIN_DIR)/Cone.so \
+			$(PLUGIN_DIR)/Triangle.so
 
 ## ── Rules ────────────────────────────────────────────────────────────────────
 
@@ -66,6 +68,9 @@ $(PLUGIN_DIR)/Cylinder.so: $(PRIM_DIR)/Cylinder.cpp
 	$(CXX) $(CXXFLAGS) -fPIC -shared $< -o $@
 
 $(PLUGIN_DIR)/Cone.so: $(PRIM_DIR)/Cone.cpp
+	$(CXX) $(CXXFLAGS) -fPIC -shared $< -o $@
+
+$(PLUGIN_DIR)/Triangle.so: $(PRIM_DIR)/Triangle.cpp
 	$(CXX) $(CXXFLAGS) -fPIC -shared $< -o $@
 
 ## ── Cleaning ─────────────────────────────────────────────────────────────────

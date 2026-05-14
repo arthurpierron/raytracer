@@ -42,6 +42,27 @@ PluginConfig ShapeFactory::toPluginConfig(const libconfig::Setting& cfg)
         pc.color[1] = static_cast<double>(static_cast<int>(cfg["color"]["g"]));
         pc.color[2] = static_cast<double>(static_cast<int>(cfg["color"]["b"]));
     }
+    if (cfg.exists("h")) pc.h = readDouble(cfg["h"]);
+    if (cfg.exists("scale")) {
+        pc.sx = readDouble(cfg["scale"]["x"]);
+        pc.sy = readDouble(cfg["scale"]["y"]);
+        pc.sz = readDouble(cfg["scale"]["z"]);
+    }
+    if (cfg.exists("v0")) {
+        pc.v0[0] = readDouble(cfg["v0"]["x"]);
+        pc.v0[1] = readDouble(cfg["v0"]["y"]);
+        pc.v0[2] = readDouble(cfg["v0"]["z"]);
+    }
+    if (cfg.exists("v1")) {
+        pc.v1[0] = readDouble(cfg["v1"]["x"]);
+        pc.v1[1] = readDouble(cfg["v1"]["y"]);
+        pc.v1[2] = readDouble(cfg["v1"]["z"]);
+    }
+    if (cfg.exists("v2")) {
+        pc.v2[0] = readDouble(cfg["v2"]["x"]);
+        pc.v2[1] = readDouble(cfg["v2"]["y"]);
+        pc.v2[2] = readDouble(cfg["v2"]["z"]);
+    }
     return pc;
 }
 
@@ -58,4 +79,4 @@ std::unique_ptr<IShape> ShapeFactory::create(const std::string& type,
         std::unique_ptr<IShape>(it->second(&pc)), color);
 }
 
-} // namespace RayTracer
+} 

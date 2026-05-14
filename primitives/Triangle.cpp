@@ -86,9 +86,9 @@ extern "C" {
 
     IShape* createShapeWithConfig(const PluginConfig* p) {
         return new Triangle(
-            Vector3D(0, 1, 0),
-            Vector3D(-1, -1, 0),
-            Vector3D(1, -1, 0)
+            Vector3D(p->v0[0] * p->sx, p->v0[1] * p->sy, p->v0[2] * p->sz),
+            Vector3D(p->v1[0] * p->sx, p->v1[1] * p->sy, p->v1[2] * p->sz),
+            Vector3D(p->v2[0] * p->sx, p->v2[1] * p->sy, p->v2[2] * p->sz)
         );
     }
 }
