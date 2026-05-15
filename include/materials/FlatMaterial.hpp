@@ -10,10 +10,14 @@
 
 class FlatMaterial : public IMaterial {
 public:
-    FlatMaterial(const Color& albedo);
-    Color shade(const Color& lightContribution) const override;
+    FlatMaterial(const Color& albedo, double shininess = 32.0, double specularCoeff = 0.5);
+    Color shade(const Color& lightContribution, const Vector3D& point) const override;
     Color getAlbedo() const override;
+    double getShininess() const override;
+    double getSpecularCoeff() const override;
 
 private:
-    Color _albedo;
+    Color  _albedo;
+    double _shininess;
+    double _specularCoeff;
 };

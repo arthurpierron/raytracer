@@ -7,11 +7,11 @@
 
 #include "materials/FlatMaterial.hpp"
 
-FlatMaterial::FlatMaterial(const Color& albedo)
-    : _albedo(albedo)
+FlatMaterial::FlatMaterial(const Color& albedo, double shininess, double specularCoeff)
+    : _albedo(albedo), _shininess(shininess), _specularCoeff(specularCoeff)
 {}
 
-Color FlatMaterial::shade(const Color& lightContribution) const
+Color FlatMaterial::shade(const Color& lightContribution, const Vector3D&) const
 {
     return colorMul(_albedo, lightContribution);
 }
@@ -20,3 +20,14 @@ Color FlatMaterial::getAlbedo() const
 {
     return _albedo;
 }
+
+double FlatMaterial::getShininess() const
+{
+    return _shininess;
+}
+
+double FlatMaterial::getSpecularCoeff() const
+{
+    return _specularCoeff;
+}
+

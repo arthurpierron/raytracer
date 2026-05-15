@@ -9,6 +9,7 @@
 #include "math/Vector3D.hpp"
 
 class IShape;
+class IMaterial;
 
 struct Intersection {
     bool hit;
@@ -16,7 +17,8 @@ struct Intersection {
     Vector3D point;
     Vector3D normal;
     Vector3D color = {255, 255, 255};  // set by ColoredShape decorator
-    const IShape* shape = nullptr;
+    const IShape*    shape    = nullptr;
+    const IMaterial* material = nullptr;  // set by MaterialShape decorator
 
     Intersection() : hit(false), t(0.0) {}
 };

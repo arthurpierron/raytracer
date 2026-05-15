@@ -7,10 +7,13 @@
 
 #pragma once
 #include "scene/Color.hpp"
+#include "math/Vector3D.hpp"
 
 class IMaterial {
 public:
     virtual ~IMaterial() = default;
-    virtual Color shade(const Color& lightContribution) const = 0;
+    virtual Color shade(const Color& lightContribution, const Vector3D& point) const = 0;
     virtual Color getAlbedo() const = 0;
+    virtual double getShininess() const = 0;
+    virtual double getSpecularCoeff() const = 0;
 };

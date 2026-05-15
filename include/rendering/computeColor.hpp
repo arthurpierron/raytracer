@@ -12,7 +12,6 @@
 #include "interfaces/IMaterial.hpp"
 #include "scene/Scene.hpp"
 
-Color computeColor(const Ray& ray,
-                   const Intersection& hit,
-                   const IMaterial& material,
-                   const RayTracer::Scene& scene);
+Color computeColor(const Ray& ray, const Intersection& hit,
+    const IMaterial& material, const RayTracer::Scene& scene);
+

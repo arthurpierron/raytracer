@@ -8,7 +8,9 @@
 #include "scene/Scene.hpp"
 #include "rendering/computeColor.hpp"
 #include "materials/FlatMaterial.hpp"
+#include "interfaces/IMaterial.hpp"
 #include <iostream>
+#include <memory>
 
 namespace RayTracer {
 
@@ -37,14 +39,10 @@ void Scene::render(std::ostream& out) const
             }
 
            if (closest.hit) {
-                Color albedo(closest.color.x / 255.0, 
-                             closest.color.y / 255.0, 
-                             closest.color.z / 255.0);
-                             
-                FlatMaterial material(albedo);
-                
+                Color albedo(closest.color.x / 255.0, closest.color.y / 255.0, closest.color.z / 255.0);
+                FlatMaterial fallback(albedo);
+                const IMaterial& material = closest.material ? *closest.material : fallback;
                 Color final_color = computeColor(ray, closest, material, *this);
-
                 Color ambient_contrib = albedo * ambientIntensity;
                 final_color = final_color + ambient_contrib;
 

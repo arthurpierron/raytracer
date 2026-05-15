@@ -7,6 +7,7 @@
 
 #include "rendering/computeColor.hpp"
 #include "lights/PointLight.hpp"
+#include <cmath>
 
 static const double SHADOW_EPSILON = 1e-4;
 
@@ -27,6 +28,9 @@ Color computeColor(const Ray& ray, const Intersection& hit,
 {
     Vector3D viewDir = (ray.origin - hit.point).normalize();
     Color totalLight(0, 0, 0);
+    Color totalSpecular(0, 0, 0);
+    double shininess = material.getShininess();
+    double specCoeff = material.getSpecularCoeff();
 
     for (const auto& light : scene.lights) {
         if (light->castsShadow()) {
@@ -39,6 +43,11 @@ Color computeColor(const Ray& ray, const Intersection& hit,
                 continue;
         }
         totalLight = totalLight + light->compute(hit.point, hit.normal, viewDir);
+        Vector3D toLight = light->getDirection(hit.point);
+        Vector3D reflectDir = hit.normal * (2.0 * hit.normal.dot(toLight)) - toLight;
+        double spec = std::pow(std::max(0.0, reflectDir.dot(viewDir)), shininess);
+        totalSpecular = totalSpecular + light->getColor() * (light->getIntensity() * spec * specCoeff);
     }
-    return clampColor(material.shade(totalLight));
+    Color diffuse = material.shade(totalLight, hit.point);
+    return clampColor(diffuse + totalSpecular);
 }
