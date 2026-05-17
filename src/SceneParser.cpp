@@ -9,6 +9,8 @@
 #include "ParseUtils.hpp"
 #include "ShapeFactory.hpp"
 #include "LightFactory.hpp"
+#include <vector>
+#include <string>
 
 namespace RayTracer {
 
@@ -42,13 +44,13 @@ void SceneParser::parseCamera(const libconfig::Setting& s, SceneBuilder& builder
 
 void SceneParser::parsePrimitives(const libconfig::Setting& s, SceneBuilder& builder)
 {
-    static const char* sections[] = { "spheres", "planes", "cylinders", "cones", "triangles", nullptr };
-    static const char* keys[]     = { "sphere",  "plane",  "cylinder",  "cone",  "triangle",  nullptr };
+    const std::vector<std::string> sections = { "spheres", "planes", "cylinders", "cones", "triangles" };
+    const std::vector<std::string> keys     = { "sphere",  "plane",  "cylinder",  "cone",  "triangle" };
 
-    for (int t = 0; sections[t] != nullptr; ++t) {
-        if (!s.exists(sections[t]))
+    for (size_t t = 0; t < sections.size(); ++t) {
+        if (!s.exists(sections[t].c_str()))
             continue;
-        const libconfig::Setting& list = s[sections[t]];
+        const libconfig::Setting& list = s[sections[t].c_str()];
         for (int i = 0; i < list.getLength(); ++i)
             builder.addShape(ShapeFactory::create(keys[t], list[i]));
     }
@@ -62,12 +64,12 @@ void SceneParser::parseLights(const libconfig::Setting& s, SceneBuilder& builder
     if (s.exists("diffuse"))
         builder.setDiffuse(readDouble(s["diffuse"]));
 
-    static const char* types[] = { "point", "directional", nullptr };
+    const std::vector<std::string> types = { "point", "directional" };
 
-    for (int t = 0; types[t] != nullptr; ++t) {
-        if (!s.exists(types[t]))
+    for (size_t t = 0; t < types.size(); ++t) {
+        if (!s.exists(types[t].c_str()))
             continue;
-        const libconfig::Setting& list = s[types[t]];
+        const libconfig::Setting& list = s[types[t].c_str()];
         for (int i = 0; i < list.getLength(); ++i)
             builder.addLight(LightFactory::create(types[t], list[i]));
     }
