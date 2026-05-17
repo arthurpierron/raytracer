@@ -27,7 +27,7 @@ Color computeColor(const Ray& ray, const Intersection& hit,
     const IMaterial& material, const RayTracer::Scene& scene)
 {
     Vector3D viewDir = (ray.origin - hit.point).normalize();
-    Color totalLight(0, 0, 0);
+    Color totalLight(scene.ambientIntensity, scene.ambientIntensity, scene.ambientIntensity);
     Color totalSpecular(0, 0, 0);
     double shininess = material.getShininess();
     double specCoeff = material.getSpecularCoeff();
