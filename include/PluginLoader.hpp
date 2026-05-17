@@ -17,8 +17,8 @@ public:
     static void loadAll(const std::string& dir);
 
 private:
-    static void              load(const std::string& path);
-    static std::vector<void*>& handles();  // keeps dlopen handles alive
+    static void load(const std::string& path);
+    static std::vector<void*>& handles();
 };
 
 } // namespace RayTracer

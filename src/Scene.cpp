@@ -43,7 +43,7 @@ void Scene::render(std::ostream& out) const
                 FlatMaterial fallback(albedo);
                 const IMaterial& material = closest.material ? *closest.material : fallback;
                 Color final_color = computeColor(ray, closest, material, *this);
-                Color ambient_contrib = albedo * ambientIntensity;
+                Color ambient_contrib = material.getAlbedo() * ambientIntensity;
                 final_color = final_color + ambient_contrib;
 
                 final_color = clampColor(final_color);

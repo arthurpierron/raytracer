@@ -11,8 +11,13 @@
 #include "Translation.hpp"
 #include "Rotation.hpp"
 #include "Scale.hpp"
+#include "materials/ChessboardMaterial.hpp"
+#include "materials/FlatMaterial.hpp"
+#include "MaterialShape.hpp"
+#include "scene/Color.hpp"
 #include <cstring>
 #include <stdexcept>
+#include <cmath>
 
 namespace RayTracer {
 
@@ -84,26 +89,32 @@ std::unique_ptr<IShape> ShapeFactory::create(const std::string& type,
     PluginConfig pc = toPluginConfig(cfg);
     Vector3D color(pc.color[0], pc.color[1], pc.color[2]);
 
-    // 1. On crée la forme de base qui est bête et en (0,0,0)
-    IShape* shape = it->second(&pc);
+    Color baseColor(pc.color[0] / 255.0, pc.color[1] / 255.0, pc.color[2] / 255.0);
 
-    // 2. On applique le SCALE (si différent de 1.0)
-    // Assure-toi d'avoir #include "Scale.hpp" en haut du fichier
+    IShape* shape = it->second(&pc);
     if (pc.sx != 1.0 || pc.sy != 1.0 || pc.sz != 1.0) {
-        // Décommente cette ligne quand ton Scale est un .hpp comme Translation !
         shape = new Scale(shape, Vector3D(pc.sx, pc.sy, pc.sz));
     }
-    // 3. On applique la ROTATION (NOUVEAU !)
     if (pc.rx != 0.0 || pc.ry != 0.0 || pc.rz != 0.0) {
         shape = new Rotation(shape, Vector3D(pc.rx, pc.ry, pc.rz));
     }
-
-    // 3. On applique la TRANSLATION (si différente de 0,0,0)
     if (pc.x != 0.0 || pc.y != 0.0 || pc.z != 0.0) {
         shape = new Translation(shape, Vector3D(pc.x, pc.y, pc.z));
     }
+    std::string matType = "flat";
+    if (cfg.exists("material")) {
+        matType = cfg["material"].c_str();
+    }
 
-    // 4. On emballe le tout avec la couleur et on renvoie !
-    return std::make_unique<ColoredShape>(std::unique_ptr<IShape>(shape), color);
+    std::shared_ptr<IMaterial> material;
+    if (matType == "chessboard") {
+        material = std::make_shared<ChessboardMaterial>(baseColor, Color(1.0, 1.0, 1.0), 1.0);
+    } else {
+        material = std::make_shared<FlatMaterial>(baseColor);
+    }
+    return std::make_unique<ColoredShape>(
+        std::make_unique<MaterialShape>(std::unique_ptr<IShape>(shape), material),
+        color
+    );
 }
 } 
