@@ -8,6 +8,9 @@
 #include "ShapeFactory.hpp"
 #include "ParseUtils.hpp"
 #include "ColoredShape.hpp"
+#include "Translation.hpp"
+#include "Rotation.hpp"
+#include "Scale.hpp"
 #include <cstring>
 #include <stdexcept>
 
@@ -48,6 +51,11 @@ PluginConfig ShapeFactory::toPluginConfig(const libconfig::Setting& cfg)
         pc.sy = readDouble(cfg["scale"]["y"]);
         pc.sz = readDouble(cfg["scale"]["z"]);
     }
+    if (cfg.exists("rotation")) {
+        pc.rx = readDouble(cfg["rotation"]["x"]) * M_PI / 180.0;
+        pc.ry = readDouble(cfg["rotation"]["y"]) * M_PI / 180.0;
+        pc.rz = readDouble(cfg["rotation"]["z"]) * M_PI / 180.0;
+    }
     if (cfg.exists("v0")) {
         pc.v0[0] = readDouble(cfg["v0"]["x"]);
         pc.v0[1] = readDouble(cfg["v0"]["y"]);
@@ -75,8 +83,27 @@ std::unique_ptr<IShape> ShapeFactory::create(const std::string& type,
 
     PluginConfig pc = toPluginConfig(cfg);
     Vector3D color(pc.color[0], pc.color[1], pc.color[2]);
-    return std::make_unique<ColoredShape>(
-        std::unique_ptr<IShape>(it->second(&pc)), color);
-}
 
+    // 1. On crée la forme de base qui est bête et en (0,0,0)
+    IShape* shape = it->second(&pc);
+
+    // 2. On applique le SCALE (si différent de 1.0)
+    // Assure-toi d'avoir #include "Scale.hpp" en haut du fichier
+    if (pc.sx != 1.0 || pc.sy != 1.0 || pc.sz != 1.0) {
+        // Décommente cette ligne quand ton Scale est un .hpp comme Translation !
+        shape = new Scale(shape, Vector3D(pc.sx, pc.sy, pc.sz));
+    }
+    // 3. On applique la ROTATION (NOUVEAU !)
+    if (pc.rx != 0.0 || pc.ry != 0.0 || pc.rz != 0.0) {
+        shape = new Rotation(shape, Vector3D(pc.rx, pc.ry, pc.rz));
+    }
+
+    // 3. On applique la TRANSLATION (si différente de 0,0,0)
+    if (pc.x != 0.0 || pc.y != 0.0 || pc.z != 0.0) {
+        shape = new Translation(shape, Vector3D(pc.x, pc.y, pc.z));
+    }
+
+    // 4. On emballe le tout avec la couleur et on renvoie !
+    return std::make_unique<ColoredShape>(std::unique_ptr<IShape>(shape), color);
+}
 } 

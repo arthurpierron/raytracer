@@ -21,6 +21,9 @@ struct PluginConfig {
     double sx = 1.0;        // scale X
     double sy = 1.0;        // scale Y
     double sz = 1.0;        // scale Z
+    double rx = 0.0;        // rotation x
+    double ry = 0.0;        // rotation y
+    double rz = 0.0;        // rotation z
 };
 
 using GetShapeTypeFn           = const char* (*)();

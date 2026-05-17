@@ -10,18 +10,15 @@
 
 class Sphere : public IShape {
 private:
-    Vector3D center;
     double radius;
 
 public:
-    Sphere(Vector3D c, double r) : center(c), radius(r) {}
+    Sphere(double r) :radius(r) {}
 
     bool intersect(const Ray& ray, Intersection& inter) const override {
-        Vector3D L = ray.origin - center;
-
         double a = ray.direction.dot(ray.direction);
-        double b = 2.0 * ray.direction.dot(L);
-        double c = L.dot(L) - (radius * radius);
+        double b = 2.0 * ray.direction.dot(ray.origin);
+        double c = ray.origin.dot(ray.origin) - (radius * radius);
         
         double delta = (b * b) - (4.0 * a * c);
 
@@ -47,7 +44,7 @@ public:
         inter.t = t_hit;
         
         inter.point = ray.pointAt(t_hit); 
-        inter.normal = (inter.point - center).normalize();
+        inter.normal = inter.point.normalize();
         inter.shape = this;
         return true;
     }
@@ -55,7 +52,7 @@ public:
 
 extern "C" {
     IShape* createShape() {
-        return new Sphere({0.0, 0.0, -5.0}, 1.0);
+        return new Sphere(1.0);
     }
 
     const char* getShapeType() {
@@ -63,6 +60,6 @@ extern "C" {
     }
 
     IShape* createShapeWithConfig(const PluginConfig* p) {
-        return new Sphere(Vector3D(p->x, p->y, p->z), p->r * p->sx);
+        return new Sphere(p->r);
     }
 }

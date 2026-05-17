@@ -12,22 +12,20 @@
 
 class Cylinder : public IShape {
 private:
-    Vector3D center;
     double radius;
     double min_y;
     double max_y;
 
 public:
-    Cylinder(Vector3D c, double r, double height = 2.0) : center(c), radius(r) {
+    Cylinder(double r, double height = 2.0) : radius(r) {
         min_y = -height / 2.0;
         max_y = height / 2.0;
     }
 
     bool intersect(const Ray& ray, Intersection& inter) const override {
-        double ox = ray.origin.x - center.x;
-        double oy = ray.origin.y - center.y;
-        double oz = ray.origin.z - center.z;
-        
+        double ox = ray.origin.x;
+        double oy = ray.origin.y;
+        double oz = ray.origin.z;
         double dx = ray.direction.x;
         double dy = ray.direction.y;
         double dz = ray.direction.z;
@@ -67,8 +65,7 @@ public:
         inter.hit = true;
         inter.t = t_hit;
         inter.point = ray.pointAt(t_hit);
-
-        Vector3D rawNormal(inter.point.x - center.x, 0.0, inter.point.z - center.z);
+        Vector3D rawNormal(inter.point.x, 0.0, inter.point.z);
         inter.normal = rawNormal.normalize();
         
         inter.shape = this;
@@ -79,7 +76,7 @@ public:
 
 extern "C" {
     IShape* createShape() {
-        return new Cylinder(Vector3D(0,0,0), 1.0, 2.0);
+        return new Cylinder(1.0, 2.0);
     }
 
     const char* getShapeType() {
@@ -87,6 +84,6 @@ extern "C" {
     }
 
     IShape* createShapeWithConfig(const PluginConfig* p) {
-        return new Cylinder(Vector3D(p->x, p->y, p->z), p->r * p->sx, (p->h > 0.0 ? p->h : 2.0) * p->sy);
+        return new Cylinder(p->r, p->h > 0.0 ? p->h : 2.0);
     }
 }

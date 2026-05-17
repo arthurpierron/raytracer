@@ -20,12 +20,6 @@ PRIM_DIR		=	primitives
 SRCS	=	$(shell find $(SRC_DIR) -name '*.cpp' 2>/dev/null)
 OBJS	=	$(patsubst $(SRC_DIR)/%.cpp, $(OBJ_DIR)/%.o, $(SRCS))
 
-## Decorator sources compiled into the binary (not plugins — no createShape symbol)
-DECO_SRCS	=	$(PRIM_DIR)/rotation.cpp \
-				$(PRIM_DIR)/Translation.cpp \
-				$(PRIM_DIR)/Scale.cpp
-DECO_OBJS	=	$(patsubst $(PRIM_DIR)/%.cpp, $(OBJ_DIR)/decorators/%.o, $(DECO_SRCS))
-
 ## ── Plugins (.so) ────────────────────────────────────────────────────────────
 
 PLUGINS	=	$(PLUGIN_DIR)/Sphere.so \

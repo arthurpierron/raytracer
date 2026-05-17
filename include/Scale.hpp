@@ -61,9 +61,3 @@ public:
         return false;
     }
 };
-
-extern "C" {
-    const char* getShapeType() {
-        return "scale";
-    }
-}
